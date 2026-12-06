@@ -507,6 +507,11 @@ public class CustomAssetProvider implements DataProvider {
         writeStatue("nether_bricks", "block/nether_bricks", writer);
         writeStatue("red_nether_bricks", "block/red_nether_bricks", writer);
         writeStatue("end_stone_bricks", "block/end_stone_bricks", writer);
+        writeStatue("calcite", "block/calcite", writer);
+        writeStatue("polished_calcite_bricks", "block/polished_calcite_bricks", writer);
+        writeStatue("packed_ice", "block/packed_ice", writer);
+        writeStatue("packed_ice_bricks", "block/packed_ice_bricks", writer);
+        writeStatue("snow_bricks", "block/snow_bricks", writer);
 
         //var b = new StringBuilder();
 

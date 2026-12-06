@@ -214,7 +214,7 @@ public class SignPostBlockEntity extends BlockEntity implements BlockEntityExtra
         }
 
         public Component getText() {
-            return Component.empty().append(this.text.getMessages(false).getFirst()).withColor(text.getColor().getTextColor());
+            return Component.empty().append(this.text.getMessages(false).getFirst());
         }
 
         public Component getUncoloredText() {

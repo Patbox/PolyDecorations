@@ -115,7 +115,7 @@ public class MailboxBlock extends BaseEntityBlock implements FactoryBlock, Barri
     }
 
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     public static final class Model extends BlockModel {

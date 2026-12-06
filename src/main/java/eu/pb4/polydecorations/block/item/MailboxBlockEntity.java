@@ -293,7 +293,7 @@ public class MailboxBlockEntity extends LockableBlockEntity implements OwnedBloc
         }
 
         private Slot createSlot(SimpleContainer inventory, int i, boolean canPutItems) {
-            return new Slot(inventory, i, i, 0) {
+            return new Slot(inventory, i, i, 0, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return super.mayPlace(stack) && canPutItems;

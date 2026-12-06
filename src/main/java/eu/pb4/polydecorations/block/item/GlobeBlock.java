@@ -85,7 +85,7 @@ public class GlobeBlock extends BaseEntityBlock implements FactoryBlock, Barrier
                 var axisDir = state.getValue(FACING).getClockWise();
                 var axis = hit.getLocation().get(axisDir.getAxis());
 
-                model.spin(hit.getDirection().getAxis() == axisDir.getAxis() ? delta * (hit.getDirection().getAxisDirection() == axisDir.getAxisDirection() ? -1 : 1) : Mth.clamp(-((float) (axis - (int) axis) - 0.5f) * 20, -delta, delta));
+                model.spin(hit.getDirection().getAxis() == axisDir.getAxis() ? delta * (hit.getDirection().getAxisDirection() == axisDir.getAxisDirection() ? -1 : 1) : Math.clamp(-((float) (axis - (int) axis) - 0.5f) * 20, -delta, delta));
             }
             return InteractionResult.SUCCESS_SERVER;
         }
@@ -104,7 +104,7 @@ public class GlobeBlock extends BaseEntityBlock implements FactoryBlock, Barrier
     }
 
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -199,7 +199,7 @@ public class GlobeBlock extends BaseEntityBlock implements FactoryBlock, Barrier
         }
 
         public void spin(float velocity) {
-            this.velocity = Mth.clamp(this.velocity + velocity, -Mth.HALF_PI, Mth.HALF_PI);
+            this.velocity = Math.clamp(this.velocity + velocity, -Mth.HALF_PI, Mth.HALF_PI);
         }
 
         public void setItem(ItemStack item) {

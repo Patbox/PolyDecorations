@@ -24,6 +24,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -71,21 +72,21 @@ public class DecorationsBlocks {
     public static final PolymerCampfireBlock COPPER_CAMPFIRE = register("copper_campfire", Blocks.CAMPFIRE, (settings, block) -> new PolymerCampfireBlock(true, 1, settings));
 
     public static final GlobeBlock GLOBE = register("globe", BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion(), GlobeBlock::new);
-    public static final RopeBlock ROPE = register("rope", BlockBehaviour.Properties.of().strength(1f).sound(SoundType.COBWEB).instabreak().noOcclusion(), RopeBlock::new);
+    public static final RopeBlock ROPE = register("rope", BlockBehaviour.Properties.of().strength(1f).sound(BlockSoundSets.COBWEB).instabreak().noOcclusion(), RopeBlock::new);
     public static final DisplayCaseBlock DISPLAY_CASE = register("display_case", BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).noOcclusion(), DisplayCaseBlock::new);
     public static final WindChimeBlock WIND_CHIME = register("wind_chime", BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).noOcclusion(), WindChimeBlock::new);
     public static final TrashCanBlock TRASHCAN = register("trashcan", settings -> new TrashCanBlock(settings
-            .mapColor(MapColor.METAL).strength(3.5F).sound(SoundType.LANTERN).noOcclusion()));
+            .mapColor(MapColor.METAL).strength(3.5F).sound(BlockSoundSets.LANTERN).noOcclusion()));
 
     public static final PickableItemContainerBlock BASKET = register("basket", settings -> new BasketBlock(settings
             .mapColor(MapColor.WOOD).strength(0.5F)
             .ignitedByLava()
-            .sound(SoundType.SCAFFOLDING).noOcclusion()));
+            .sound(BlockSoundSets.SCAFFOLDING).noOcclusion()));
 
     public static final PickableItemContainerBlock CARDBOARD_BOX = register("cardboard_box", settings -> new PickableItemContainerBlock(settings
             .mapColor(MapColor.WOOD).strength(0.4F)
             .ignitedByLava()
-            .sound(DecorationsSoundEvents.CARDBOARD).noOcclusion(), DecorationsSoundEvents.CARDBOARD_BOX_OPEN, DecorationsSoundEvents.CARDBOARD_BOX_CLOSE));
+            .sound(DecorationsBlockSoundSets.CARDBOARD).noOcclusion(), DecorationsSoundEvents.CARDBOARD_BOX_OPEN, DecorationsSoundEvents.CARDBOARD_BOX_CLOSE));
 
     public static final LargeFlowerPotBlock LARGE_FLOWER_POT = register("large_flower_pot", settings -> new LargeFlowerPotBlock(settings
             .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).strength(1.25F).noOcclusion()));

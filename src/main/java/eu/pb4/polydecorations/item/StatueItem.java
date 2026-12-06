@@ -52,9 +52,9 @@ public class StatueItem extends SimplePolymerItem {
                     float f = (float) Mth.floor((Mth.wrapDegrees(context.getRotation() - 180.0F) + 22.5F) / 45.0F) * 45.0F;
                     statueEntity.snapTo(statueEntity.getX(), statueEntity.getY(), statueEntity.getZ(), f, 0.0F);
                     serverWorld.addFreshEntityWithPassengers(statueEntity);
-                    world.playSound(
-                            null, statueEntity.getX(), statueEntity.getY(), statueEntity.getZ(), type.block().defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.75F, 0.8F
-                    );
+                    type.block().defaultBlockState().getSounds(world).placeSound().ifPresent(x -> world.playSound(
+                            null, statueEntity.getX(), statueEntity.getY(), statueEntity.getZ(), x, SoundSource.BLOCKS, 0.75F, 0.8F
+                    ));
                     statueEntity.gameEvent(GameEvent.ENTITY_PLACE, context.getPlayer());
                 }
 

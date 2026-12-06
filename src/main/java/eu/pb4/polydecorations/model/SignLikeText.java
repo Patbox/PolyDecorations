@@ -4,6 +4,8 @@ import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import eu.pb4.polymer.virtualentity.api.elements.AbstractElement;
 import eu.pb4.polymer.virtualentity.api.elements.TextDisplayElement;
 import it.unimi.dsi.fastutil.ints.IntList;
+import net.minecraft.world.level.block.ColorCollection;
+import net.minecraft.world.level.block.entity.SignText;
 import org.joml.Vector3f;
 
 import java.util.function.Consumer;
@@ -20,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 public class SignLikeText extends AbstractElement {
     private static final int CENTER = 4;
     private final TextDisplayElement[] displayText = new TextDisplayElement[9];
+    public static final ColorCollection<Integer> BRIGHT_TEXT_COLORS = new ColorCollection(-1, -38881, -65281, -6635315, -256, -4194560, -38476, -8355712, -2894893, -16711681, -6283024, -16776961, -7650029, -16711936, -65536, -16777216);
 
     private Component text = Component.empty();
 
@@ -41,7 +44,7 @@ public class SignLikeText extends AbstractElement {
     public void setText(Component text, DyeColor color, boolean glow) {
         this.text = text;
         var brightness = glow ? new Brightness(15, 15) : null;
-        this.displayText[CENTER].setText(Component.empty().append(text).withColor(color.getTextColor()));
+        this.displayText[CENTER].setText(Component.empty().append(text).withColor(BRIGHT_TEXT_COLORS.pick(color)));
         this.displayText[CENTER].setBrightness(brightness);
 
         if (glow) {
@@ -69,7 +72,7 @@ public class SignLikeText extends AbstractElement {
         if (color == DyeColor.BLACK) {
             return -988212;
         } else {
-            int i = color.getTextColor();
+            int i = BRIGHT_TEXT_COLORS.pick(color);
             int j = (int)((double) ARGB.red(i) * 0.4);
             int k = (int)((double)ARGB.green(i) * 0.4);
             int l = (int)((double)ARGB.blue(i) * 0.4);

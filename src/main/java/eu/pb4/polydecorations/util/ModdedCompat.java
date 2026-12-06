@@ -65,7 +65,7 @@ public class ModdedCompat {
     private static PackResources resources = null;
 
     public static void detect() {
-        WoodType.values().forEach(WoodUtil::addModded);
+        WoodTypeValues.VALUES.forEach(WoodUtil::addModded);
         ModInit.LATE_INIT.forEach(Runnable::run);
         ModInit.LATE_INIT.clear();
 

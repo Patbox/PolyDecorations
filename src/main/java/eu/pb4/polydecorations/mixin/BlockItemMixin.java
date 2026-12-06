@@ -19,7 +19,7 @@ public class BlockItemMixin {
         return original == InteractionResult.SUCCESS && state.getBlock() instanceof WallAttachedLanternBlock ? InteractionResult.SUCCESS_SERVER : original;
     }
 
-    @ModifyArg(method = "place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"))
+    @ModifyArg(method = "place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FF)V"))
     private Entity swingForLanterns(Entity player, @Local(ordinal = 0) BlockState state) {
         return state.getBlock() instanceof WallAttachedLanternBlock ? null : player;
     }

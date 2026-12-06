@@ -19,6 +19,7 @@ public class WoodUtil {
             WoodType.CRIMSON, WoodType.WARPED, WoodType.MANGROVE,
             WoodType.BAMBOO);
 
+
     public static List<WoodType> MODDED = new ArrayList<>();
 
     private static Set<WoodType> IS_HYPNAE = new ReferenceArraySet<>(List.of(WoodType.CRIMSON,  WoodType.WARPED));
@@ -106,7 +107,7 @@ public class WoodUtil {
     }
 
     public static <T> void forEach(Map<WoodType, T> map, Consumer<T> consumer) {
-        WoodType.values().forEach(x -> {
+        WoodTypeValues.VALUES.forEach(x -> {
             var y = map.get(x);
             if (y != null) {
                 consumer.accept(y);
@@ -115,7 +116,7 @@ public class WoodUtil {
     }
 
     public static <T> void forEach(List<Map<WoodType, ?>> list, Consumer<T> consumer) {
-        WoodType.values().forEach(x -> {
+        WoodTypeValues.VALUES.forEach(x -> {
             for (var map : list) {
                 var y = map.get(x);
                 if (y != null) {
@@ -127,7 +128,7 @@ public class WoodUtil {
 
     public static <T> void forEachByItem(List<Map<WoodType, ?>> list, Consumer<T> consumer) {
         for (var map : list) {
-            WoodType.values().forEach(x -> {
+            WoodTypeValues.VALUES.forEach(x -> {
                 var y = map.get(x);
                 if (y != null) {
                     consumer.accept((T) y);

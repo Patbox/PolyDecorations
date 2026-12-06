@@ -51,10 +51,11 @@ public class TrowelItem extends SimplePolymerItem {
             ctx = blockItem.updatePlacementContext(ctx);
             if (ctx != null) {
                 BlockState blockState = ctx.getLevel().getBlockState(ctx.getClickedPos());
-                var group = blockState.getSoundType();
-                player.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(group.getPlaceSound()),
-                        SoundSource.BLOCKS, ctx.getClickedPos().getX() + 0.5, ctx.getClickedPos().getY() + 0.5, ctx.getClickedPos().getZ() + 0.5,
-                        (group.getVolume() + 1.0F) / 2.0F, group.getPitch() * 0.8F, player.getRandom().nextLong()));
+                var group = blockState.getSounds(context.getLevel());
+                BlockPlaceContext finalCtx = ctx;
+                group.placeSound().ifPresent(y -> player.connection.send(new ClientboundSoundPacket(y,
+                        SoundSource.BLOCKS, finalCtx.getClickedPos().getX() + 0.5, finalCtx.getClickedPos().getY() + 0.5, finalCtx.getClickedPos().getZ() + 0.5,
+                        (group.volume() + 1.0F) / 2.0F, group.pitch() * 0.8F, player.getRandom().nextLong())));
 
                 return InteractionResult.SUCCESS_SERVER;
             }

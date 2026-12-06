@@ -25,6 +25,7 @@
     "ShulkerBoxBlockEntityMixin",
     "SignBlockEntityMixin",
     "TagValueInputAccessor",
+    "WoodTypeMixin",
     "datafixer.ItemStackComponentizationFixMixin",
     "datafixer.V100Accessor",
     "datafixer.V1460Mixin",

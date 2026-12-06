@@ -1,6 +1,7 @@
 package eu.pb4.polydecorations.entity;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import eu.pb4.common.protection.api.CommonProtection;
 import eu.pb4.mapcanvas.api.core.CanvasColor;
 import eu.pb4.mapcanvas.api.core.DrawableCanvas;
@@ -88,7 +89,7 @@ public class CanvasEntity extends HangingEntity implements PolymerEntity {
             POLYFACTORY_COLOR = Optional.ofNullable((DataComponentType<Integer>) BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(Identifier.parse("polyfactory:color")));
         }
         if (stack.has(DataComponents.DYE)) {
-            return Optional.ofNullable(CanvasColor.from(stack.get(DataComponents.DYE).getMapColor(), MapColor.Brightness.NORMAL));
+            return Optional.ofNullable(CanvasColor.from(MapColor.DYE_TO_DEFAULT_COLOR.pick(stack.get(DataComponents.DYE)), MapColor.Brightness.NORMAL));
         } else if (POLYFACTORY_COLOR.isPresent() && stack.has(POLYFACTORY_COLOR.get())) {
             //noinspection DataFlowIssue
             return Optional.ofNullable(CanvasUtils.findClosestColor(stack.get(POLYFACTORY_COLOR.get())));

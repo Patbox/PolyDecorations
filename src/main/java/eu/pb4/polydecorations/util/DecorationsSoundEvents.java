@@ -3,7 +3,6 @@ package eu.pb4.polydecorations.util;
 import static eu.pb4.polydecorations.ModInit.id;
 
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.level.block.SoundType;
 
 public interface DecorationsSoundEvents {
     SoundEvent CANVAS_PLACE = of("entity.canvas.place");
@@ -15,7 +14,6 @@ public interface DecorationsSoundEvents {
     SoundEvent BASKET_CLOSE = of("block.basket.close");
     SoundEvent CARDBOARD_BOX_OPEN = of("block.cardboard_box.open");
     SoundEvent CARDBOARD_BOX_CLOSE = of("block.cardboard_box.close");
-    SoundType CARDBOARD = new SoundType(0.6f, 1.44f, SoundType.WOOD.getBreakSound(), SoundType.WOOD.getStepSound(), SoundType.WOOD.getPlaceSound(), SoundType.WOOD.getHitSound(), SoundType.WOOD.getFallSound());
     static SoundEvent of(String string) {
         return SoundEvent.createVariableRangeEvent(id(string));
     }

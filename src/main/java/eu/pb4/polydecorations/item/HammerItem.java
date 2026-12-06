@@ -85,10 +85,10 @@ public class HammerItem extends SimplePolymerItem {
         }
 
         if (player instanceof ServerPlayer serverPlayer) {
-            var group = Objects.requireNonNullElse(newState, state).getSoundType();
-            serverPlayer.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(group.getPlaceSound()),
+            var group = Objects.requireNonNullElse(newState, state).getSounds(world);
+            group.placeSound().ifPresent(p -> serverPlayer.connection.send(new ClientboundSoundPacket(p,
                         SoundSource.BLOCKS, blockPos.getX() + 0.5, blockPos.getY() + 0.5, blockPos.getZ() + 0.5,
-                        (group.getVolume() + 1.0F) / 2.0F, group.getPitch() * 0.8F, player.getRandom().nextLong()));
+                        (group.volume() + 1.0F) / 2.0F, group.pitch() * 0.8F, player.getRandom().nextLong())));
 
         }
         if (newState != null) {

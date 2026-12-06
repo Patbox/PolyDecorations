@@ -194,7 +194,7 @@ public class TrashCanBlockEntity extends LockableBlockEntity implements MinimalI
             this.setTitle(GuiTextures.TRASHCAN.apply(TrashCanBlockEntity.this.getBlockState().getBlock().getName()));
 
             for (var i = 0; i < SIZE; i++) {
-                this.setSlot(i, new Slot(TrashCanBlockEntity.this, i, i, 0));
+                this.setSlot(i, new Slot(TrashCanBlockEntity.this, i, i, 0, Slot.Section.CONTAINER));
             }
 
             this.open();

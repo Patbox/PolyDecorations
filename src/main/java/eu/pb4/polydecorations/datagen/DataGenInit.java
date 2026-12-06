@@ -15,5 +15,6 @@ public class DataGenInit implements DataGeneratorEntrypoint {
         pack.addProvider(RecipesProvider::new);
         pack.addProvider(AdvancementsProvider::new);
         pack.addProvider(CustomAssetProvider::new);
+        pack.addProvider(BlockSoundSetProvider::new);
     }
 }

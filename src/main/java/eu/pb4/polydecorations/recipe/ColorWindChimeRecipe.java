@@ -18,6 +18,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
@@ -78,7 +79,7 @@ public class ColorWindChimeRecipe extends CustomRecipe {
             POLYFACTORY_COLOR = Optional.ofNullable((DataComponentType<Integer>) BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(Identifier.parse("polyfactory:color")));
         }
         if (stack.has(DataComponents.DYE)) {
-            return stack.getOrDefault(DataComponents.DYE, DyeColor.WHITE).getTextureDiffuseColor();
+            return CommonColors.TEXTURE_TINT_COLORS.pick(stack.getOrDefault(DataComponents.DYE, DyeColor.WHITE));
         } else if (POLYFACTORY_COLOR.isPresent() && stack.has(POLYFACTORY_COLOR.get())) {
             //noinspection DataFlowIssue
             return stack.get(POLYFACTORY_COLOR.get());
