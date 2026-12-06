@@ -136,14 +136,10 @@ public class ModdedCompat {
         FabricBootstrapContext<Recipe<?>> recipes = new RecipeBootstrapContext(registryAccess, identifier -> Identifier.fromNamespaceAndPath(ModInit.ID, identifier.getPath()));
         FabricBootstrapContext<Advancement> advancements = new FabricBootstrapContext<>(registryAccess, Registries.ADVANCEMENT);
 
-        var ops = RegistryOps.create(JsonOps.INSTANCE, new RegistryOps.RegistryInfoLookup() {
+        var ops = RegistryOps.create(JsonOps.INSTANCE, new HolderGetter.Provider() {
             @Override
-            public <T> Optional<HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
-                if (recipes.registryKey.equals(key)) {
-                    return Optional.of((HolderGetter<T>) recipes.entryLookup);
-                }
-
-                return registryAccess.lookup(key).map(x -> x);
+            public <T> Optional<? extends HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
+                return Optional.of((HolderGetter<T>) recipes.entryLookup);
             }
         });
 
