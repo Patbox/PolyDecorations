@@ -224,27 +224,29 @@ public class ModdedCompat {
         @Override
         public void listResources(PackType packType, String namespace, String directory, ResourceOutput output) {
             var path = packType.getDirectory() + "/" + namespace + "/" + directory + "/";
-            var list = cache.get(path);
-            if (list != null) {
-                list.forEach(x -> output.accept(x.getFirst(), x.getSecond()));
-                return;
-            }
-            list = new ArrayList<>();
-            var prefix = (packType.getDirectory() + "/" + namespace + "/").length();
-
-            var finalList = list;
-            this.data.forEach((x, val) -> {
-                if (!x.startsWith(path)) {
+            synchronized (cache) {
+                var list = cache.get(path);
+                if (list != null) {
+                    list.forEach(x -> output.accept(x.getFirst(), x.getSecond()));
                     return;
                 }
+                list = new ArrayList<>();
+                var prefix = (packType.getDirectory() + "/" + namespace + "/").length();
 
-                var identifier = Identifier.fromNamespaceAndPath(namespace, x.substring(prefix));
-                IoSupplier<InputStream> data = () -> new ByteArrayInputStream(val);
-                output.accept(identifier, data);
-                finalList.add(new Pair<>(identifier, data));
-            });
+                var finalList = list;
+                this.data.forEach((x, val) -> {
+                    if (!x.startsWith(path)) {
+                        return;
+                    }
 
-            this.cache.put(path, list);
+                    var identifier = Identifier.fromNamespaceAndPath(namespace, x.substring(prefix));
+                    IoSupplier<InputStream> data = () -> new ByteArrayInputStream(val);
+                    output.accept(identifier, data);
+                    finalList.add(new Pair<>(identifier, data));
+                });
+
+                this.cache.put(path, list);
+            }
         }
 
         @Override
@@ -264,6 +266,16 @@ public class ModdedCompat {
 
         @Override
         public void close() {
+        }
+
+        @Override
+        public int hashCode() {
+            return System.identityHashCode(this);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            return o == this;
         }
     }
 
