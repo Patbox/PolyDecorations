@@ -30,13 +30,13 @@
   ],
   "accessWidener": "polydecorations.accesswidener",
   "depends": {
-    "fabricloader": ">=0.15.0",
+    "fabricloader": ">=0.20.0",
     "fabric-api": "*",
-    "minecraft": ">=1.20.3-",
-    "polymer-core": ">=0.7.5",
-    "polymer-resource-pack": ">=0.7.5",
-    "polymer-virtual-entity": ">=0.7.5",
-    "java": ">=17"
+    "minecraft": ">=26.4-",
+    "polymer-core": ">=0.19.1",
+    "polymer-resource-pack": ">=0.19.1",
+    "polymer-virtual-entity": ">=0.19.1",
+    "java": ">=25"
   },
   "suggests": {
     "armor-stand-editor": "*"
