@@ -14,6 +14,7 @@ public class DecorationsRecipeSerializers {
     public static final RecipeSerializer<CloneCanvasCraftingRecipe> CANVAS_CLONE = register("crafting/canvas_cloning", CloneCanvasCraftingRecipe.CODEC);
     public static final RecipeSerializer<ComponentApplyCraftingRecipe> COMPONENT_APPLY = register("crafting/components_apply", ComponentApplyCraftingRecipe.CODEC);
     public static final RecipeSerializer<ColorWindChimeRecipe> WIND_CHIME_COLORING = register("crafting/wind_chime_coloring", ColorWindChimeRecipe.CODEC);
+    public static final RecipeSerializer<SleepingBagDyeRecipe> SLEEPING_BAG_DYE = register("crafting/sleeping_bag_dye", SleepingBagDyeRecipe.CODEC);
 
     public static void register() {
 
