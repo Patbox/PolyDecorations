@@ -79,7 +79,23 @@ public class RecipesProvider extends FabricRecipeProvider {
                             .save(output);
 
                 }));
-                colorItemWithDye(List.copyOf(dyes), List.copyOf(DecorationsItems.SLEEPING_BAG.values()), "polydecorations:sleeping_bag_dying", RecipeCategory.DECORATIONS);
+                DecorationsItems.SLEEPING_BAG.forEach((color, sleepingBag) -> {
+                    var dye = BuiltInRegistries.ITEM.getValue(
+                            Identifier.parse(color.getSerializedName() + "_dye")
+                    );
+                    for (var otherSleepingBag : DecorationsItems.SLEEPING_BAG.values()) {
+                        if (otherSleepingBag == sleepingBag) continue;
+
+                        shapeless(RecipeCategory.DECORATIONS, sleepingBag)
+                                .requires(dye)
+                                .requires(otherSleepingBag)
+                                .group("polydecorations:sleeping_bag_dying")
+                                .unlockedBy("item", InventoryChangeTrigger.TriggerInstance.hasItems(dye))
+                                .save(output, key(
+                                        "sleeping_bag_dying/" + color.getSerializedName() + "_from_" + BuiltInRegistries.ITEM.getKey(otherSleepingBag).getPath()
+                                ));
+                    }
+                });
 
                 shaped(RecipeCategory.DECORATIONS, DecorationsItems.HAMMER, 1)
                         .pattern("nI ")
