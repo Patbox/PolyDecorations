@@ -63,7 +63,14 @@ public class DecorationsItems {
         var planks = BuiltInRegistries.BLOCK.getValue(Identifier.parse(x.name() + "_planks"));
         return (settings) -> new StatueItem(StatueEntity.Type.of(WoodUtil.asPath(x), planks, false), settings.stacksTo(16));
     });
+    
     public static final Map<DyeColor, Item> SLEEPING_BAG = register(DecorationsBlocks.SLEEPING_BAG, DyeColor::name, x -> x.stacksTo(1));
+    public static final Map<Item, DyeColor> SLEEPING_BAG_COLORS = new IdentityHashMap<>();
+    static {
+        SLEEPING_BAG.forEach((color, item) ->
+                SLEEPING_BAG_COLORS.put(item, color)
+        );
+    }
 
     public static final Item GHOST_LIGHT = register(DecorationsBlocks.GHOST_LIGHT);
     public static final Item BURNING_GHOST_LIGHT = register(DecorationsBlocks.BURNING_GHOST_LIGHT);

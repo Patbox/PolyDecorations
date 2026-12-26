@@ -5,10 +5,7 @@ import eu.pb4.polydecorations.item.DecorationsDataComponents;
 import eu.pb4.polydecorations.item.DecorationsItemTags;
 import eu.pb4.polydecorations.item.DecorationsItems;
 import eu.pb4.polydecorations.item.StatueItem;
-import eu.pb4.polydecorations.recipe.CanvasTransformRecipe;
-import eu.pb4.polydecorations.recipe.CloneCanvasCraftingRecipe;
-import eu.pb4.polydecorations.recipe.ColorWindChimeRecipe;
-import eu.pb4.polydecorations.recipe.ComponentApplyCraftingRecipe;
+import eu.pb4.polydecorations.recipe.*;
 import eu.pb4.polydecorations.util.WoodUtil;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -59,9 +56,6 @@ public class RecipesProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 var itemWrap = registryLookup.lookupOrThrow(Registries.ITEM);
 
-                //noinspection unchecked
-                var dyes = (List<DyeItem>) (Object) Items.DYE.asList();
-
                 woodRecipeProvider(WoodUtil.VANILLA, recipes, advancements).buildRecipes();
 
                 DecorationsItems.SLEEPING_BAG.forEach(((color, item) -> {
@@ -79,7 +73,11 @@ public class RecipesProvider extends FabricRecipeProvider {
                             .save(output);
 
                 }));
-                colorItemWithDye(List.copyOf(dyes), List.copyOf(DecorationsItems.SLEEPING_BAG.values()), "polydecorations:sleeping_bag_dying", RecipeCategory.DECORATIONS);
+                output.accept(
+                        key("sleeping_bag_dye"),
+                        new SleepingBagDyeRecipe(CraftingBookCategory.MISC),
+                        null
+                );
 
                 shaped(RecipeCategory.DECORATIONS, DecorationsItems.HAMMER, 1)
                         .pattern("nI ")
