@@ -2,8 +2,10 @@
 package eu.pb4.polydecorations.recipe;
 
 import com.mojang.serialization.MapCodec;
+import eu.pb4.polydecorations.item.DecorationsItemTags;
 import eu.pb4.polydecorations.item.DecorationsItems;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
@@ -26,38 +28,60 @@ public class SleepingBagDyeRecipe extends CustomRecipe {
         super();
     }
 
+    private DyeColor getDyeColor(DyeItem dye) {
+        var id = BuiltInRegistries.ITEM.getKey(dye);
+        return DyeColor.byName(id.getPath().replace("_dye", ""), null);
+    }
+
     @Override
     public boolean matches(CraftingInput input, @NonNull Level world) {
-        boolean hasSleepingBag = false;
-        boolean hasDye = false;
+        ItemStack sleepingBag = ItemStack.EMPTY;
+        DyeColor dyeColor = null;
 
         for (var stack : input.items()) {
             if (stack.isEmpty()) {
                 continue;
             }
 
-            if (DecorationsItems.SLEEPING_BAG.values().stream()
-                    .anyMatch(stack::is)) {
-                if (hasSleepingBag) return false;
-                hasSleepingBag = true;
-            } else if (stack.getItem() instanceof DyeItem) {
-                if (hasDye) return false;
-                hasDye = true;
+            if (stack.is(DecorationsItemTags.SLEEPING_BAGS)) {
+                if (!sleepingBag.isEmpty()) return false;
+                sleepingBag = stack;
             } else {
-                return false;
+                DyeColor color = stack.get(DataComponents.DYE);
+
+                if (color == null || dyeColor != null) return false;
+                dyeColor = color;
             }
         }
 
-        return hasSleepingBag && hasDye;
+        if (sleepingBag.isEmpty() || dyeColor == null) {
+            return false;
+        }
+
+        DyeColor sleepingBagColor =
+                DecorationsItems.SLEEPING_BAG_COLORS.get(sleepingBag.getItem());
+
+        if (sleepingBagColor == null) {
+            return false;
+        }
+
+        return !sleepingBagColor.equals(dyeColor);
     }
 
     @Override
     public @NonNull ItemStack assemble(CraftingInput input) {
         for (var stack : input.items()) {
+            if (stack.is(DecorationsItemTags.SLEEPING_BAGS)) {
+                continue;
+            }
+
             DyeColor color = stack.get(DataComponents.DYE);
+
             if (color != null) {
                 var sleepingBag = DecorationsItems.SLEEPING_BAG.get(color);
-                return sleepingBag != null ? sleepingBag.getDefaultInstance() : ItemStack.EMPTY;
+                return sleepingBag != null
+                        ? sleepingBag.getDefaultInstance()
+                        : ItemStack.EMPTY;
             }
         }
 
