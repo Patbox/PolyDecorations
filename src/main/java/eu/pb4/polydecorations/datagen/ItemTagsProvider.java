@@ -86,7 +86,7 @@ class ItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         ;
 
         this.tag(DecorationsItemTags.SLEEPING_BAGS)
-                .addAll(DecorationsItems.SLEEPING_BAG.values().stream().map(this::get))
+                .addAll(DecorationsItems.SLEEPING_BAG.asList().stream().map(this::get))
         ;
 
         this.tag(DecorationsItemTags.TIEABLE_CONTAINERS)

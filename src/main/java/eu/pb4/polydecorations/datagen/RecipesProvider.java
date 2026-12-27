@@ -33,10 +33,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.DyeItem;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
 import java.util.List;
@@ -64,8 +64,8 @@ public class RecipesProvider extends FabricRecipeProvider {
 
                 woodRecipeProvider(WoodUtil.VANILLA, recipes, advancements).buildRecipes();
 
-                DecorationsItems.SLEEPING_BAG.forEach(((color, item) -> {
-                    var wool = BuiltInRegistries.ITEM.getValue(Identifier.parse(color.getSerializedName() + "_wool"));
+                ColorCollection.zipApply(ColorCollection.NAMES, DecorationsItems.SLEEPING_BAG, (color, item) -> {
+                    var wool = BuiltInRegistries.ITEM.getValue(Identifier.parse(color + "_wool"));
                     if (wool == Items.AIR) {
                         return;
                     }
@@ -77,9 +77,9 @@ public class RecipesProvider extends FabricRecipeProvider {
                             .define('s', wool)
                             .unlockedBy("planks", InventoryChangeTrigger.TriggerInstance.hasItems(wool))
                             .save(output);
+                });
 
-                }));
-                colorItemWithDye(List.copyOf(dyes), List.copyOf(DecorationsItems.SLEEPING_BAG.values()), "polydecorations:sleeping_bag_dying", RecipeCategory.DECORATIONS);
+                colorItemWithDye(List.copyOf(dyes), List.copyOf(DecorationsItems.SLEEPING_BAG.asList()), "polydecorations:sleeping_bag_dying", RecipeCategory.DECORATIONS);
 
                 shaped(RecipeCategory.DECORATIONS, DecorationsItems.HAMMER, 1)
                         .pattern("nI ")

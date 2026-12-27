@@ -27,6 +27,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColorCollection;
+import net.minecraft.world.level.block.Group;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import java.util.*;
 import java.util.function.Consumer;
@@ -63,7 +65,7 @@ public class DecorationsItems {
         var planks = BuiltInRegistries.BLOCK.getValue(Identifier.parse(x.name() + "_planks"));
         return (settings) -> new StatueItem(StatueEntity.Type.of(WoodUtil.asPath(x), planks, false), settings.stacksTo(16));
     });
-    public static final Map<DyeColor, Item> SLEEPING_BAG = register(DecorationsBlocks.SLEEPING_BAG, DyeColor::name, x -> x.stacksTo(1));
+    public static final ColorCollection<Item> SLEEPING_BAG = register(DecorationsBlocks.SLEEPING_BAG, x -> x.stacksTo(1));
 
     public static final Item GHOST_LIGHT = register(DecorationsBlocks.GHOST_LIGHT);
     public static final Item BURNING_GHOST_LIGHT = register(DecorationsBlocks.BURNING_GHOST_LIGHT);
@@ -89,6 +91,11 @@ public class DecorationsItems {
             map.put(key, register(blockMap.get(key), settingsConsumer));
         }
         return map;
+    }
+
+    private static <T extends Block & PolymerBlock, X extends Group<T>, Y extends Group<Item>> Y register(X blockMap, Consumer<Item.Properties> settingsConsumer) {
+        //noinspection unchecked
+        return (Y) (Object) blockMap.map(block -> register(block, settingsConsumer));
     }
 
     private static <T, I extends Item> Map<T, I> registerList(List<T> list, Function<T, String> statue, Function<T, Function<Item.Properties, I>> item) {
@@ -126,7 +133,7 @@ public class DecorationsItems {
                     entries.accept(Items.LANTERN);
                     entries.accept(Items.SOUL_LANTERN);
                     WoodUtil.<Item>forEach(List.of(BENCH, STUMP, STRIPPED_STUMP, TABLE, SHELF, TOOL_RACK, SIGN_POST, WOODEN_MAILBOX, WOODEN_STATUE), entries::accept);
-                    DecorationsUtil.COLORS_CREATIVE.forEach(a -> entries.accept(SLEEPING_BAG.get(a)));
+                    DecorationsUtil.COLORS_CREATIVE.forEach(a -> entries.accept(SLEEPING_BAG.pick(a)));
                     OTHER_STATUE.forEach((a, b) -> entries.accept(b));
                 })).build()
         );

@@ -32,6 +32,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
@@ -453,17 +454,17 @@ public class CustomAssetProvider implements DataProvider {
     private void writeBlocksAndItems(BiConsumer<String, byte[]> writer) {
         writeWoodenBlocksAndItems(writer, WoodUtil.VANILLA);
 
-        DecorationsItems.SLEEPING_BAG.forEach((type, item) -> {
-            writer.accept("assets/polydecorations/models/block/" + type.getSerializedName() + "_sleeping_bag.json",
+        ColorCollection.zipApply(ColorCollection.NAMES, DecorationsItems.SLEEPING_BAG, (type, item) -> {
+            writer.accept("assets/polydecorations/models/block/" + type + "_sleeping_bag.json",
                     BASE_SLEEPING_BAG_JSON
                             .replace("|TYPE|", "base_sleeping_bag")
-                            .replace("|TXT|", "polydecorations:block/sleeping_bag_" + type.getSerializedName())
-                            .replace("|PARTICLE|", "minecraft:block/" + type.getSerializedName() + "_wool")
+                            .replace("|TXT|", "polydecorations:block/sleeping_bag_" + type)
+                            .replace("|PARTICLE|", "minecraft:block/" + type + "_wool")
                             .getBytes(StandardCharsets.UTF_8)
             );
 
-            writer.accept(AssetPaths.itemAsset(id(type.getSerializedName() + "_sleeping_bag")),
-                    new ItemAsset(new BasicItemModel(id("block/" + type.getSerializedName() + "_sleeping_bag")), ItemAsset.Properties.DEFAULT)
+            writer.accept(AssetPaths.itemAsset(id(type + "_sleeping_bag")),
+                    new ItemAsset(new BasicItemModel(id("block/" + type + "_sleeping_bag")), ItemAsset.Properties.DEFAULT)
                             .toJson().getBytes(StandardCharsets.UTF_8));
         });
 

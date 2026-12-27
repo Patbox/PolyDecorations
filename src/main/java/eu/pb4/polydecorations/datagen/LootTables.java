@@ -51,7 +51,7 @@ public class LootTables extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
-        DecorationsBlocks.SLEEPING_BAG.forEach((t, b) -> this.add(b, this.createSinglePropConditionTable(b, BedBlock.PART, BedPart.HEAD)));
+        DecorationsBlocks.SLEEPING_BAG.forEach((b) -> this.add(b, this.createSinglePropConditionTable(b, BedBlock.PART, BedPart.HEAD)));
         this.add(DecorationsBlocks.BASKET, this.createShulkerBoxDrop(DecorationsBlocks.BASKET));
         this.add(DecorationsBlocks.CARDBOARD_BOX, this.createShulkerBoxDrop(DecorationsBlocks.CARDBOARD_BOX));
         this.dropSelf(DecorationsBlocks.BRAZIER);

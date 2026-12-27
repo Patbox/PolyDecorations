@@ -111,7 +111,7 @@ public class BlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
         ;
 
         this.tag(DecorationsBlockTags.SLEEPING_BAGS)
-                .addAll(DecorationsBlocks.SLEEPING_BAG.values().stream().map(this::get))
+                .addAll(DecorationsBlocks.SLEEPING_BAG.asList().stream().map(this::get))
         ;
 
         this.tag(DecorationsBlockTags.USE_BASE_SHAPE_OVER_SUPPORT_SHAPE)

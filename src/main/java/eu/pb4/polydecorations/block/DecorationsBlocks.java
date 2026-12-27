@@ -21,8 +21,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.Util;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -200,7 +200,7 @@ public class DecorationsBlocks {
         return null;
     });
 
-    public static final Map<DyeColor, SleepingBagBlock> SLEEPING_BAG = registerDye("sleeping_bag", (x, id, settings) -> {
+    public static final ColorCollection<SleepingBagBlock> SLEEPING_BAG = register("sleeping_bag", ColorCollection.VALUES, (x, id, settings) -> {
         var bed = Identifier.parse(x.getSerializedName() + "_bed");
         var block = BuiltInRegistries.BLOCK.getValue(bed);
         if (block instanceof BedBlock) {
@@ -255,17 +255,9 @@ public class DecorationsBlocks {
         return map;
     }
 
-    private static <T extends Block & PolymerBlock> Map<DyeColor, T> registerDye(String id, TriFunction<DyeColor, Identifier, BlockBehaviour.Properties, T> object) {
-        var map = new HashMap<DyeColor, T>();
-
-        for (var x : DyeColor.values()) {
-            var y = register( x.getSerializedName() + "_" + id, (s) -> object.apply(x, id(x.getSerializedName() + "_" + id), s));
-            if (y != null) {
-                map.put(x, y);
-            }
-        }
-
-        return map;
+    private static <A extends StringRepresentable, T extends Block & PolymerBlock, Z extends Group<T>, X extends Group<A>> Z register(String id, X keys, TriFunction<A, Identifier, BlockBehaviour.Properties, T> object) {
+        //noinspection unchecked
+        return (Z) keys.map(x -> register( x.getSerializedName() + "_" + id, (s) -> object.apply(x, id(x.getSerializedName() + "_" + id), s)));
     }
 
     public static void register() {
